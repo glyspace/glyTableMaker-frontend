@@ -50,7 +50,7 @@ const PublicationCard = props => {
               </div>
             </td>
             {props.enableDelete && (
-              <td className="text-right">
+              <td className="text-right" style={{ border: "none", textAlign: "right" }}>
                 <Tooltip
                     disableTouchListener
                     interactive

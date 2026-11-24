@@ -5,6 +5,8 @@ import { Row, Col, Button, Table, Modal } from "react-bootstrap";
 import { AddGrant } from "./AddGrant";
 import { Loading } from "../components/Loading";
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import { Tooltip } from "@mui/material";
+import { Link } from "react-router-dom";
 
 const Grants = props => {
   const [showLoading, setShowLoading] = useState(false);
@@ -48,7 +50,13 @@ const Grants = props => {
         {props.grants &&
           props.grants.map((grant, grantIndex) => {
             return (
-              <Table hover style={{ border: "none" }}>
+              <Table hover key={grantIndex} style={{ border: "none", tableLayout: props.fromPublicDatasetPage ? "auto" : "fixed" }}>
+                {!props.fromPublicDatasetPage && (
+                   <colgroup>
+                    <col />
+                    <col style={{ width: "60px" }} />
+                  </colgroup>
+                )}
                 <tbody style={{ border: "none" }}>
                   <tr style={{ border: "none" }} key={grantIndex}>
                     {props.fromPublicDatasetPage
@@ -92,14 +100,25 @@ const Grants = props => {
           </div>
         </td>
 
-        <td className="text-right" style={{ border: "none" }}>
-          <FontAwesomeIcon
-            icon={["far", "trash-alt"]}
-            size="lg"
-            title="Delete"
-            className="caution-color table-btn"
-            onClick={() => props.delete(grant.id)}
-          />
+        <td className="text-right" style={{ border: "none", textAlign: "right" }}>
+          <Tooltip
+                disableTouchListener
+                interactive
+                arrow
+                placement={"bottom-start"}
+                classes={{ tooltip: "gg-tooltip" }}
+                title={<>Delete grant</>}
+              >
+            <Link>
+              <FontAwesomeIcon
+                icon={["far", "trash-alt"]}
+                size="lg"
+                title="Delete"
+                className="caution-color tbl-icon-btn"
+                onClick={() => props.delete(grant.id)}
+              />
+            </Link>
+          </Tooltip>
         </td>
       </>
     );
