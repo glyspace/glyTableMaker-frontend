@@ -270,7 +270,7 @@ const Glycan = (props) => {
             }
           );
         }  else {
-          let url = "api/data/addglycan";
+          let url = "api/data/addglycan?tag=" + encodeURIComponent(tag);
           if (type) url += "?compositionType="+type;
           if (!type && userSelection.compositionType && userSelection.compositionType.length > 0 && userSelection.compositionType[0]) 
               url += "?compositionType="+userSelection.compositionType[0];
@@ -514,6 +514,14 @@ const Glycan = (props) => {
                     />
                     <Feedback message="Please enter a valid Glytoucan ID" />
                     </Col>
+                    <Col xs={12} lg={9}>
+                      <FormLabel label="Add Tag"/>
+                        <Tag validate={validate} setValidate={setValidate}
+                            setTag={setTag}
+                            setAlertDialogInput={setAlertDialogInput}
+                            gettagws="api/data/getalltags"
+                        />
+                    </Col>
                 </Form.Group>) }
                 { type === "composition-string" && (
                 <Form.Group
@@ -703,6 +711,14 @@ const Glycan = (props) => {
                       </Col>
                     </Row>
                 </Col>
+                <Col xs={12} lg={9}>
+                      <FormLabel label="Add Tag"/>
+                        <Tag validate={validate} setValidate={setValidate}
+                            setTag={setTag}
+                            setAlertDialogInput={setAlertDialogInput}
+                            gettagws="api/data/getalltags"
+                        />
+                    </Col>
                 </Form.Group>)}
                 {/* type === "draw" && (
                     <Form.Group

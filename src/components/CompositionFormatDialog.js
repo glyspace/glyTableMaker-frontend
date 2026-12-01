@@ -24,6 +24,7 @@ import {
     COMMON_RESIDUES,
     buildExample,
     emptyForm,
+    entered,
     fromDefinition,
     splitByCapacity,
     splitIntoColumns,
@@ -33,8 +34,9 @@ import {
 } from "../utils/compositionFormat";
 
 /**
- * One dialog for four entry points:
+ * One dialog for five entry points:
  *   add   : empty form
+ *   import: filled from an export file, starts like clone
  *   edit  : filled, saves over the existing format
  *   clone : filled, saves as a NEW format owned by the account (the name must be changed)
  *   view  : filled, every field disabled, OK is the only button
@@ -76,6 +78,16 @@ const TIPS = {
     left: "The character written before a count, for example ( in HN(2). Leave it empty if the notation does not put anything around a count.",
     right: "The character written after a count, for example ) in HN(2). It can only be used together with an opening character.",
 };
+
+const exampleKey = ({ texts, order, noOrder, left, right, omitOne }) =>
+    JSON.stringify([
+        RESIDUE_IDS.filter((id) => entered(texts[id])).map((id) => id + "=" + texts[id]),
+        order,
+        noOrder,
+        left,
+        right,
+        omitOne,
+    ]);
 
 const imageBase = () =>
     window.location.origin + (process.env.REACT_APP_BASENAME === undefined ? "" : process.env.REACT_APP_BASENAME);
@@ -194,7 +206,7 @@ function CompositionFormatForm({
     const [showNames, setShowNames] = useState(true);
 
     const [showErrors, setShowErrors] = useState(false);
-    const [nameTouched, setNameTouched] = useState(false);
+    const [nameTouched, setNameTouched] = useState(mode === "clone" || mode === "import");
     const [saving, setSaving] = useState(false);
     const [serverAlert, setServerAlert] = useReducer(
         (state, newState) => ({ ...state, ...newState }),
@@ -218,8 +230,11 @@ function CompositionFormatForm({
         [texts, order, noOrder, left, right, omitOne]
     );
 
-    const example = view && initial.system && initial.example ? initial.example : builtExample;
+    const initialKey = useRef(exampleKey(initial));
+    const keepImportedExample = mode === "import" && !!initial.example && exampleKey(form) === initialKey.current;
 
+    const example = view && initial.system && initial.example ? 
+        initial.example : keepImportedExample ? initial.example : builtExample;
     const visibleResidues = showAll ? RESIDUES : RESIDUES.filter((r) => COMMON_RESIDUES.includes(r.id));
     // full list: same columns as the composition dialog; the common subset is spread evenly (4/3/3)
     const residueColumns = showAll ? splitByCapacity(visibleResidues) : splitIntoColumns(visibleResidues, 3);
@@ -375,7 +390,7 @@ function CompositionFormatForm({
                     helperText={nameError || undefined}
                     onChange={(e) => setName(e.target.value)}
                     onBlur={() => setNameTouched(true)}
-                    onFocus={(e) => mode === "clone" && e.target.select()} // a clone needs a new name
+                    onFocus={(e) => (mode === "clone" || mode === "import") && e.target.select()} // a clone needs a new name
                     inputProps={{ "aria-label": "Name of the format", maxLength: 255 }}
                     sx={{ mb: 2 }}
                 />
@@ -615,13 +630,14 @@ function CompositionFormatForm({
 }
 
 export default function CompositionFormatDialog(props) {
-    const { mode, formatId, onClose, setAlertDialogInput } = props;
-    const [initial, setInitial] = useState(mode === "add" ? emptyForm() : null);
+    const { mode, formatId, onClose, setAlertDialogInput, initialFormat } = props;
+    const [initial, setInitial] = useState(mode === "add" ? 
+        emptyForm() : mode === "import" ? initialFormat : null);
 
     // edit, clone and view load the full format (the list does not carry the definition)
     useEffect(() => {
         props.authCheckAgent && props.authCheckAgent();
-        if (mode === "add") return undefined;
+        if (mode === "add" || mode === "import") return undefined;
         let cancelled = false;
         getJson("api/data/getcompositionformat/" + formatId, getAuthorizationHeader())
             .then(({ data }) => {

@@ -11,7 +11,8 @@ import InfoIcon from '@mui/icons-material/Info';
 import PropTypes from "prop-types";
 import EditIcon from '@mui/icons-material/Edit';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
-import ExitToAppIcon from '@mui/icons-material/ExitToApp';
+//import ExitToAppIcon from '@mui/icons-material/ExitToApp';
+import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import PrintIcon from '@mui/icons-material/Print';
 import SaveIcon from '@mui/icons-material/Save';
 import { useNavigate } from "react-router-dom";
@@ -472,7 +473,7 @@ const Table = (props) => {
             {props.showDownload && (
               <Tooltip title="Export">
               <IconButton color="primary" onClick={() => download(props.download + row.original[props.rowId])}>
-                <ExitToAppIcon />
+                <FileDownloadOutlinedIcon />
               </IconButton>
             </Tooltip>)
             }
@@ -594,7 +595,7 @@ const Table = (props) => {
             {props.showDownload && (
               <Tooltip title="Export">
               <IconButton color="primary" onClick={() => download(props.download + row.original[props.rowId])}>
-                <ExitToAppIcon />
+                <FileDownloadOutlinedIcon />
               </IconButton>
             </Tooltip>)
             }
@@ -770,7 +771,7 @@ const Table = (props) => {
             {props.showDownload && (
               <Tooltip title="Export">
               <IconButton color="primary" onClick={() => download(props.download + row.original[props.rowId])}>
-                <ExitToAppIcon />
+                <FileDownloadOutlinedIcon />
               </IconButton>
             </Tooltip>)
             }

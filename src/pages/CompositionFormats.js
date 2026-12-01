@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useReducer, useState } from "react";
+import React, { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { Box, Container, IconButton, Tooltip, Typography } from "@mui/material";
 import { Button, Card } from "react-bootstrap";
 import { MaterialReactTable, useMaterialReactTable } from "material-react-table";
@@ -15,6 +15,9 @@ import { PageHeading } from "../components/FormControls";
 import { deleteJson, getAuthorizationHeader, getJson } from "../utils/api";
 import { axiosError } from "../utils/axiosError";
 import CompositionFormatDialog from "../components/CompositionFormatDialog";
+import compositionList from "../data/composition.json";
+import { buildExportFile, downloadJson, exportFileName, parseFormatFile } from "../utils/compositionFormatTransfer";
+import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 
 /**
  * Manage > Composition formats
@@ -27,12 +30,19 @@ import CompositionFormatDialog from "../components/CompositionFormatDialog";
  * Endpoints used:
  *   GET    api/data/getcompositionformats              -> SuccessResponse<List<{id, name, description, example, system}>>
  *   DELETE api/data/deletecompositionformat/{id}
+ *   GET    api/data/getcompositionformat/{id}          -> the format with its definition (used by the export)
  */
+
+const RESIDUE_IDS = compositionList.map((r) => r.id);
+const RESIDUE_TYPES = Object.fromEntries(compositionList.map((r) => [r.id, r.type]));
+
 const CompositionFormats = (props) => {
     const [data, setData] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [formatToDelete, setFormatToDelete] = useState(null);
     const [dialog, setDialog] = useState(null); // {mode: "add" | "view" | "clone" | "edit", format}
+
+    const fileInput = useRef(null);
 
     const [alertDialogInput, setAlertDialogInput] = useReducer(
         (state, newState) => ({ ...state, ...newState }),
@@ -78,6 +88,37 @@ const CompositionFormats = (props) => {
         deleteJson("api/data/deletecompositionformat/" + format.id, getAuthorizationHeader())
             .then(() => fetchData())
             .catch(handleError);
+    };
+
+    const exportFormat = (format) => {
+        setTextAlertInput({ show: false, message: "" });
+        setIsLoading(true);
+        getJson("api/data/getcompositionformat/" + format.id, getAuthorizationHeader())
+            .then(({ data }) => {
+                setIsLoading(false);
+                downloadJson(exportFileName(data.data.name), buildExportFile(data.data));
+            })
+            .catch(handleError);
+    };
+
+    const importFile = async (event) => {
+        const file = event.target.files && event.target.files[0];
+        event.target.value = ""; // so that the same file can be chosen again
+        setTextAlertInput({ show: false, message: "" });
+        if (!file) return;
+        if (file.size > 1024 * 1024) {
+            setTextAlertInput({ show: true, message: "This file is too large to be a composition format file." });
+            return;
+        }
+        const result = parseFormatFile(await file.text(), RESIDUE_IDS, RESIDUE_TYPES);
+        if (result.errors) {
+            setTextAlertInput({
+                show: true,
+                message: "The file \"" + file.name + "\" cannot be imported:\n" + result.errors.join("\n"),
+            });
+        } else {
+            setDialog({ mode: "import", initialFormat: result.format });
+        }
     };
 
     const columns = useMemo(
@@ -147,6 +188,15 @@ const CompositionFormats = (props) => {
                             <VisibilityOutlinedIcon />
                         </IconButton>
                     </Tooltip>
+                    <Tooltip title="Export">
+                        <IconButton
+                            color="primary"
+                            aria-label={"Export " + format.name}
+                            onClick={() => exportFormat(format)}
+                        >
+                            <FileDownloadOutlinedIcon />
+                        </IconButton>
+                    </Tooltip>
                     <Tooltip title="Clone">
                         <IconButton
                             color="primary"
@@ -214,6 +264,7 @@ const CompositionFormats = (props) => {
                 <CompositionFormatDialog
                     mode={dialog.mode}
                     formatId={dialog.format ? dialog.format.id : null}
+                    initialFormat={dialog.initialFormat}
                     existingFormats={data}
                     setAlertDialogInput={setAlertDialogInput}
                     onClose={() => setDialog(null)}
@@ -244,6 +295,17 @@ const CompositionFormats = (props) => {
                     <Card>
                         <Card.Body>
                             <div style={{ textAlign: "right" }} className="mb-3">
+                                <input
+                                    ref={fileInput}
+                                    type="file"
+                                    accept=".json,application/json"
+                                    style={{ display: "none" }}
+                                    onChange={importFile}
+                                    aria-label="Composition format file"
+                                />
+                                <Button className="gg-btn-outline mt-2" onClick={() => fileInput.current && fileInput.current.click()}>
+                                    Import format
+                                </Button>
                                 <Button
                                     variant="contained"
                                     className="gg-btn-blue mt-2 gg-ml-20"

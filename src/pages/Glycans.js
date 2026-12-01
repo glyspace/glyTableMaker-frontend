@@ -24,6 +24,34 @@ import TextAlert from '../components/TextAlert';
 import { postJson } from '../utils/api';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 
+const imageBase = () =>
+  window.location.origin + (process.env.REACT_APP_BASENAME === undefined ? "" : process.env.REACT_APP_BASENAME);
+
+const STATUS_ICONS = {
+  NEWLY_REGISTERED:    { file: "status-newly-registered-lg.svg",    label: "Newly registered" },
+  ERROR:      { file: "status-error-lg.svg",      label: "Error" },
+  ALREADY_IN_GLYTOUCAN: { file: "status-already-in-glytoucan-lg.svg", label: "Already in glytoucan" },
+  NEWLY_SUBMITTED_FOR_REGISTRATION: { file: "status-newly-submitted-for-registration-lg.svg", label: "Submitted for registration" },
+  NOT_SUBMITTED_YET: { file: "status-not-submitted-yet-lg.svg", label: "Not submitted yet" },
+  NONE: {file: "status-none-lg.svg", label: "status not available"},
+};
+
+const StatusIcon = ({ status }) => {
+  //const key = status === null || status === undefined || status === "" ? "NONE" : status;
+  //const entry = STATUS_ICONS[key];
+  const entry = STATUS_ICONS[status];
+  if (!entry) return <span>{status}</span>;          // unknown status: show the text instead of a broken image
+  return (
+    <Tooltip title={entry.label}>
+      <img
+        src={imageBase() + "/icons/glytoucan-status-icons/svg/" + entry.file}
+        alt={entry.label}
+        style={{ width: 36, height: 36, verticalAlign: "middle" }}
+      />
+    </Tooltip>
+  );
+};
+
 const Glycans = (props) => {
   const [infoError, setInfoError] = useState("");
   const [glytoucanHash, setGlytoucanHash] = useState("");
@@ -110,6 +138,13 @@ const Glycans = (props) => {
         accessorKey: 'status',
         header: 'Status',
         size: 100,
+        Cell: ({ cell, row }) => {
+          if ((row.original.glytoucanID !== null && row.original.glytoucanID !== "") && 
+              (cell.getValue() === null || cell.getValue() === undefined || cell.getValue() === "")) {
+            return <StatusIcon status="ALREADY_IN_GLYTOUCAN" />
+          } else {
+            return <StatusIcon status={cell.getValue()} />
+          }},
         enableColumnFilter: false,
       },
       {
