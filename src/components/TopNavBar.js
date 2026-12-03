@@ -39,11 +39,11 @@ const TopNavBar = (props) => {
                       Tags
                     </NavDropdown.Item>
                   </LinkContainer>
-                  <LinkContainer to={stringConstants.routes.metadata}>
+                 {/* <LinkContainer to={stringConstants.routes.metadata}>
                     <NavDropdown.Item className="gg-nav-link">
                       {stringConstants.sidebar.metadata}
                     </NavDropdown.Item>
-                  </LinkContainer>
+                  </LinkContainer> */}
                   <LinkContainer to={stringConstants.routes.compositionformats}>
                     <NavDropdown.Item className="gg-nav-link">
                       Composition Formats
