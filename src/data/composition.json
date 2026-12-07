@@ -79,6 +79,15 @@
     "url" : "https://en.wikipedia.org/wiki/Fucose",
     "pubChemCompound" : 17106
   }, {
+    "name" : "3-Deoxy-D-manno-octulosonic acid",
+    "id" : "Kdo",
+    "type": "KDO",
+    "ignore" : false,
+    "image" : "kdo.svg",
+    "counter" : { "x" : 52, "y" : 100, "size" : 75, "fill" : "white" },
+    "url" : "https://en.wikipedia.org/wiki/3-Deoxy-D-manno-oct-2-ulosonic_acid",
+    "pubChemCompound" : 445569
+  },{
     "name" : "Deoxynonulosonate",
     "id" : "NulO",
     "type": "NONUA3D",
@@ -122,15 +131,6 @@
     "counter" : { "x" : 52, "y" : 100, "size" : 75, "fill" : "white" },
     "url" : "https://en.wikipedia.org/wiki/Neuraminic_acid",
     "pubChemCompound" : 513472
-  }, {
-    "name" : "3-Deoxy-D-manno-octulosonic acid",
-    "id" : "Kdo",
-    "type": "KDO",
-    "ignore" : false,
-    "image" : "kdo.svg",
-    "counter" : { "x" : 52, "y" : 100, "size" : 75, "fill" : "white" },
-    "url" : "https://en.wikipedia.org/wiki/3-Deoxy-D-manno-oct-2-ulosonic_acid",
-    "pubChemCompound" : 445569
   }, {
     "name" : "Hexosamine",
     "id" : "HexN",
