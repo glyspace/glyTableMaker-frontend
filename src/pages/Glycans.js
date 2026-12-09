@@ -32,7 +32,7 @@ const STATUS_ICONS = {
   ERROR:      { file: "status-error-lg.svg",      label: "Error" },
   ALREADY_IN_GLYTOUCAN: { file: "status-already-in-glytoucan-lg.svg", label: "Already in glytoucan" },
   NEWLY_SUBMITTED_FOR_REGISTRATION: { file: "status-newly-submitted-for-registration-lg.svg", label: "Submitted for registration" },
-  NOT_SUBMITTED_YET: { file: "status-not-submitted-yet-lg.svg", label: "Not submitted yet" },
+  NOT_SUBMITTED_YET: { file: "status-not-submitted-yet-lg.svg", label: "Not submitted yet, will be submitted automatically" },
   NONE: {file: "status-none-lg.svg", label: "status not available"},
 };
 
@@ -454,34 +454,82 @@ const getDownloadReport = (reportId) => {
           <Card>
             <Card.Body>
               <div className="text-center mb-4">
-              <Nav className={ "gg-dropdown-nav"} style={{display:"inline-block", borderRadius:".5rem"}} >
+                <Nav className={ "gg-dropdown-nav"} style={{display:"inline-block", borderRadius:".5rem"}} >
                   <div
                     type="button"
                     className="gg-btn-blue-sm gg-dropdown-btn"
                     style={{
-                      marginLeft: "0px"
+                      marginLeft: "5px"
                     }}>
                       <span style={{display:"inline-block"}}>
                         <NavDropdown
                           className={ "gg-dropdown-navbar gg-dropdown-navitem"}
                           style={{display:"inline-block", padding: "0px !important"}}
-                          title="Add a Glycan"
+                          title="GlyTouCan IDs"
                           id="gg-dropdown-navbar1"
                         >
-                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycan}?type=sequence`}>
-                            Sequence
-                          </NavDropdown.Item>
                           <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycan}?type=glytoucan`}>
                             GlyTouCan ID
                           </NavDropdown.Item>
+                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=excel`}>
+                            Excel file with GlyTouCan Ids (.xlsx)
+                          </NavDropdown.Item>
+                        </NavDropdown>
+                      </span>
+                  </div>
+                </Nav>
+                <Nav className={ "gg-dropdown-nav"} style={{display:"inline-block", borderRadius:".5rem"}} >
+                  <div
+                    type="button"
+                    className="gg-btn-blue-sm gg-dropdown-btn"
+                    style={{
+                      marginLeft: "5px"
+                    }}>
+                      <span style={{display:"inline-block"}}>
+                        <NavDropdown
+                          className={ "gg-dropdown-navbar gg-dropdown-navitem"}
+                          style={{display:"inline-block", padding: "0px !important"}}
+                          title="Compositions"
+                          id="gg-dropdown-navbar2"
+                        >
                           <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycan}?type=composition`}>
-                            Composition
+                            Draw compositions
                           </NavDropdown.Item>
                           <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycan}?type=composition-string`}>
                             Composition as a text
                           </NavDropdown.Item>
+                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=excel-comp`}>
+                            Excel file with compositions (.xlsx)
+                          </NavDropdown.Item>
+                        </NavDropdown>
+                      </span>
+                  </div>
+                </Nav>
+              <Nav className={ "gg-dropdown-nav"} style={{display:"inline-block", borderRadius:".5rem"}} >
+                  <div
+                    type="button"
+                    className="gg-btn-blue-sm gg-dropdown-btn"
+                    style={{
+                      marginLeft: "5px"
+                    }}>
+                      <span style={{display:"inline-block"}}>
+                        <NavDropdown
+                          className={ "gg-dropdown-navbar gg-dropdown-navitem"}
+                          style={{display:"inline-block", padding: "0px !important"}}
+                          title="Structures"
+                          id="gg-dropdown-navbar3"
+                        >
+                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycan}?type=sequence`}>
+                            Sequence
+                          </NavDropdown.Item>
                           <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycan}?type=draw`}>
                             Draw Glycan
+                          </NavDropdown.Item>
+                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=gws`}>
+                            Glycoworkbench File (.gws)
+                          </NavDropdown.Item>
+                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=wurcs`}>
+                            Text File with WURCS sequences (.txt)
                           </NavDropdown.Item>
                         </NavDropdown>
                       </span>
@@ -501,18 +549,9 @@ const getDownloadReport = (reportId) => {
                         <NavDropdown
                           className={ "gg-dropdown-navbar gg-dropdown-navitem"}
                           style={{display:"inline-block", padding: "0px !important"}}
-                          title="Add Glycan(s) from File"
-                          id="gg-dropdown-navbar2"
+                          title="Software Exports"
+                          id="gg-dropdown-navbar4"
                         >
-                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=gws`}>
-                            Glycoworkbench File (.gws)
-                          </NavDropdown.Item>
-                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=wurcs`}>
-                            Text File with WURCS sequences (.txt)
-                          </NavDropdown.Item>
-                          <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=excel`}>
-                            Excel file with GlyTouCan Ids (.xlsx)
-                          </NavDropdown.Item>
                           <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=ppcomposition`}>
                             ProteinProspector (.txt)
                           </NavDropdown.Item>

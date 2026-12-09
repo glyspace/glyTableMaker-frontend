@@ -13,11 +13,12 @@ import { axiosError } from "../utils/axiosError";
 import Tag from "../components/Tag";
 import FeedbackWidget from "../components/FeedbackWidget";
 import ExcelParameters from "../components/ExcelParameters";
+import CompositionFormatPicker from "../components/CompositionFormatPicker";
 
 const GlycanFromFile = props => {
 
   const [searchParams] = useSearchParams();
-  let type = searchParams ? searchParams.get("type") : "gws";
+  let type = (searchParams && searchParams.get("type")) || "gws";
 
   useEffect(() => {
       props.authCheckAgent();
@@ -37,6 +38,8 @@ const GlycanFromFile = props => {
     { show: false, id: "" }
     );
 
+  const [compositionFormatId, setCompositionFormatId] = useState(null);   // excel-comp: the format the compositions are written in
+  const [compositionType, setCompositionType] = useState("BASE");          // excel-comp: BASE, GLYGEN or DEFINED
   const [tag, setTag] = useState("");
   const [validate, setValidate] = useState(false);
   const navigate = useNavigate();
@@ -49,9 +52,14 @@ const GlycanFromFile = props => {
   };
 
   function handleSubmit(e) {
-    setShowLoading(true);
+    e.preventDefault();
     setTextAlertInput({"show": false, id: ""});
 
+    if (type === "excel-comp" && !compositionFormatId) {
+        setTextAlertInput({"show": true, "message": "Please select a composition format"});
+        return;
+    }
+    setShowLoading(true);
     let file = {
         identifier: uploadedGlycanFile.identifier,
         originalName: uploadedGlycanFile.originalName,
@@ -60,7 +68,12 @@ const GlycanFromFile = props => {
         excelParameters: excelParameters
     }
 
-    postJson (stringConstants.api.addglycanfromfile + "?filetype=" + type.toUpperCase() + "&tag=" + encodeURIComponent(tag), 
+    let url = stringConstants.api.addglycanfromfile + "?filetype=" + type.toUpperCase() + "&tag=" + encodeURIComponent(tag);
+    if (type === "excel-comp") {
+        url += "&compositionFormatId=" + compositionFormatId + "&compositionType=" + compositionType;
+    }
+
+    postJson (url, 
         file, getAuthorizationHeader()).then ( (data) => {
         setShowLoading(false);
         navigate("/glycans");
@@ -73,13 +86,13 @@ const GlycanFromFile = props => {
         setShowLoading(false);
       }
     );
-
-    e.preventDefault();
   }
 
   const getLabel = () => {
     if (type === "excel") {
       return "Upload an Excel file with GlyTouCan Accessions";
+    } if (type === "excel-comp") {
+      return "Upload an Excel file with compositions";
     } else if (type === "glycogeniusdb") {
         return "Upload a GlycoGenius DB (Excel) file";
     } else if (type === "glycogeniusresult") {
@@ -128,10 +141,21 @@ const GlycanFromFile = props => {
                       required={true}
                     />
                   </Col>
-                  {(type === "excel" || type === "glycogeniusdb" || type === "glycogeniusresult") && 
+                  {(type === "excel" || type === "excel-comp" ||
+                      type === "glycogeniusdb" || type === "glycogeniusresult") && 
                   <>
                   <ExcelParameters setParameters={setExcelParameters} type={type}/>
                   </>}
+                  {(type === "excel-comp") && 
+                  <Col xs={12} lg={9}>
+                    <CompositionFormatPicker
+                      formatId={compositionFormatId}
+                      setFormatId={setCompositionFormatId}
+                      compositionType={compositionType}
+                      setCompositionType={setCompositionType}
+                      setAlertDialogInput={setAlertDialogInput}
+                    />
+                  </Col>}
                   <Col xs={12} lg={9}>
                   <FormLabel label="Add Tag"/>
                     <Tag validate={validate} setValidate={setValidate}

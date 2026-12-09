@@ -1001,7 +1001,7 @@ const Glycoprotein = (props) => {
                                 setShowEditSite(false);
                             }}>Cancel</Button>
                         <Button className="gg-btn-blue-reg"
-                            onClick={()=>handleAddSite()}>Submit</Button>
+                            onClick={()=>handleAddSite()}>Save</Button>
                     </DialogActions>   
                 </Dialog>)}
                     <Form>

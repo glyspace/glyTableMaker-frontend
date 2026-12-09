@@ -1,17 +1,3 @@
-// Export / import of a composition format as a file.
-//
-// File (UTF-8 JSON, one format per file). It holds no owner, no system flag, no id and no timestamps,
-// so an imported format always belongs to the importing account and is never system defined:
-//   {
-//     "version": 1,
-//     "name": "...",
-//     "description": "..." | null,
-//     "example": "..." | null,
-//     "definition": { "stringToResidue": {...}, "allowedOrder": [...] | null,
-//                     "openingDelimiter": ..., "closingDelimiter": ..., "allowNumberOmission": ... }
-//   }
-// "definition" is exactly what is stored for a format (see compositionFormat.js).
-
 import { fromDefinition, validateFormat } from "./compositionFormat";
 
 export const FILE_VERSION = 1;

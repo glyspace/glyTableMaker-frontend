@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import {
     Alert,
+    AlertTitle,
     Box,
     Checkbox,
     Dialog,
@@ -32,6 +33,7 @@ import {
     toDefinition,
     validateFormat,
 } from "../utils/compositionFormat";
+import { Link } from "react-router-dom";
 
 /**
  * One dialog for five entry points:
@@ -239,6 +241,8 @@ function CompositionFormatForm({
     // full list: same columns as the composition dialog; the common subset is spread evenly (4/3/3)
     const residueColumns = showAll ? splitByCapacity(visibleResidues) : splitIntoColumns(visibleResidues, 3);
 
+    const [showAllWarnings, setShowAllWarnings] = useState(false);
+
     // after a keyboard move React re-inserts the badge, which drops focus: put it back
     useLayoutEffect(() => {
         if (pendingFocus.current) {
@@ -414,13 +418,26 @@ function CompositionFormatForm({
                 )}
                 {warnings.length > 0 && (
                     <Alert severity="warning" sx={{ mb: 2 }}>
-                        {warnings.slice(0, 3).map((w) => (
+                        <AlertTitle>Warning</AlertTitle>
+                        {(showAllWarnings ? warnings : warnings.slice(0, 3)).map((w) => (
                             <div key={w.prefix + "|" + w.longer}>
                                 &quot;{w.prefix}&quot; is the beginning of &quot;{w.longer}&quot;, so a composition that
                                 uses both can be read in more than one way.
                             </div>
                         ))}
-                        {warnings.length > 3 && <div>and {warnings.length - 3} more.</div>}
+                        {warnings.length > 3 && (
+                            <div>
+                                <Link
+                                    component="button"
+                                    type="button"
+                                    variant="body2"
+                                    underline="always"
+                                    onClick={() => setShowAllWarnings((v) => !v)}
+                                >
+                                    {showAllWarnings ? "show fewer" : `and ${warnings.length - 3} more`}
+                                </Link>
+                            </div>
+                        )}
                     </Alert>
                 )}
                 <Box

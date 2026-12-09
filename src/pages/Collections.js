@@ -92,7 +92,7 @@ const Collections = (props) => {
       {
         accessorFn: (row) => row.errors && row.errors.length > 0 ? "no": "yes",
         id: "glygenReady",
-        header: 'GlyGen Ready?',
+        header: 'Ready to Publish',
         size: 30,
         columnDefType: 'display',
         Cell: ({ cell, row }) => {
