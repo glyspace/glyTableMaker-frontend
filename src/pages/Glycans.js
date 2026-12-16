@@ -526,7 +526,7 @@ const getDownloadReport = (reportId) => {
                             Draw Glycan
                           </NavDropdown.Item>
                           <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=gws`}>
-                            Glycoworkbench File (.gws)
+                            GlycanBuilder File (.gws)
                           </NavDropdown.Item>
                           <NavDropdown.Item as={Link} to={`${stringConstants.routes.addglycanfromfile}?type=wurcs`}>
                             Text File with WURCS sequences (.txt)
@@ -583,6 +583,7 @@ const getDownloadReport = (reportId) => {
                   authCheckAgent={props.authCheckAgent}
                   ws="api/data/getglycans"
                   columns={columns}
+                  showFilters={true}
                   enableRowActions={true}
                   setAlertDialogInput={setAlertDialogInput}
                   deletews="api/data/deleteglycan/"

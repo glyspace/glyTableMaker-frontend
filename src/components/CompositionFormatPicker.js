@@ -18,7 +18,7 @@ export const COMPOSITION_KINDS = ["BASE", "GLYGEN", "DEFINED"];
  *   formatId / setFormatId                 the selected composition format (id), null until the formats are loaded
  *   compositionType / setCompositionType   BASE, GLYGEN or DEFINED
  */
-const CompositionFormatPicker = ({ formatId, setFormatId, compositionType, setCompositionType, setAlertDialogInput }) => {
+const CompositionFormatPicker = ({ formatId, setFormatId, compositionType, setCompositionType, setAlertDialogInput, typeOnly=false }) => {
     const [formats, setFormats] = useState([]);
     const [viewFormatId, setViewFormatId] = useState(null);
 
@@ -53,6 +53,8 @@ const CompositionFormatPicker = ({ formatId, setFormatId, compositionType, setCo
 
     return (
         <>
+            {!typeOnly && 
+            <>
             <FormLabel label="Composition format" className="required-asterik" />
             <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "30px" }}>
                 <Select
@@ -86,11 +88,12 @@ const CompositionFormatPicker = ({ formatId, setFormatId, compositionType, setCo
                     </span>
                 </Tooltip>
             </div>
+            </>}
 
             <div style={{ marginBottom: "30px" }}>
                 <FormLabel label="Composition Type" />
                 <Row>
-                    <Col xs={12} md={8}>
+                    <Col>
                         <Box sx={{ px: 4 }}>
                             <Slider
                                 aria-label="Composition Type"
@@ -105,13 +108,7 @@ const CompositionFormatPicker = ({ formatId, setFormatId, compositionType, setCo
                             />
                         </Box>
                     </Col>
-                    <Col xs={12} md={4} style={{ display: "flex", justifyContent: "flex-end" }}>
-                        <Tooltip title="Save composition type selection as default">
-                            <Button className="gg-btn-outline-reg" onClick={saveAsDefault}>
-                                Save as default
-                            </Button>
-                        </Tooltip>
-                    </Col>
+                    
                 </Row>
                 {compositionMarks[index] && compositionMarks[index].description && <h6>{compositionMarks[index].description}</h6>}
             </div>

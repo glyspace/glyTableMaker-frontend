@@ -498,7 +498,7 @@ const Table = (props) => {
         manualPagination: props.data ? false: true,
         manualSorting: props.data ? false: true,
         initialState: {
-            showColumnFilters: false,
+            showColumnFilters: props.showFilters ?? false,
             columnVisibility: columnVisibility
         },
         muiToolbarAlertBannerProps: isError
@@ -641,7 +641,7 @@ const Table = (props) => {
               : "No additional information",
         getRowId: (row) => row[props.rowId],
         initialState: {
-            showColumnFilters: false,
+            showColumnFilters: props.showFilters ?? false,
             columnVisibility: columnVisibility
         },
         manualFiltering: props.data ? false: true,
@@ -798,7 +798,7 @@ const Table = (props) => {
         },
         getRowId: (row) => row[props.rowId],
         initialState: {
-            showColumnFilters: false,
+            showColumnFilters: props.showFilters ?? false,
             columnVisibility: columnVisibility,
         },
         state: {

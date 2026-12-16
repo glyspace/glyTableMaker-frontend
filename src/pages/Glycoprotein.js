@@ -20,6 +20,7 @@ import ExampleSequenceControl from "../components/ExampleSequenceControl";
 import TooltipExample from "../data/examples";
 import HelpTooltip from '../components/HelpTooltip';
 import { UnsavedChangesDialog, useUnsavedChangesWarning } from "../utils/useUnsavedChangesWarning";
+import Tag from "../components/Tag";
 
 let newId = 500000;
 
@@ -57,6 +58,7 @@ const Glycoprotein = (props) => {
     const [gType, setGType] = useState(null);
     const [gsType, setGsType] = useState (null);
 
+    const [tag, setTag] = useState("");
 
     const [requiredVersion, setRequiredVersion] = useState("");
 
@@ -367,6 +369,11 @@ const Glycoprotein = (props) => {
                 "glycans" : site.glycans,
             });
         })
+
+        let tags = [];
+        if (tag) {
+            tags.push({ "label" : tag});
+        }
        
         // add the glycoprotein
         const glycoprotein = {
@@ -378,6 +385,7 @@ const Glycoprotein = (props) => {
             "geneSymbol" : userSelection.geneSymbol,
             "uniprotId": userSelection.uniprotId,
             "sites" : sites,
+            "tags": tag ? [{"label" : tag}] : [],
         }
 
         setIsDirty(false);
@@ -1105,8 +1113,20 @@ const Glycoprotein = (props) => {
                             </Col>
                         </Form.Group>
                         </>}
+                        {!glycoproteinId && 
+                        <Form.Group as={Row} controlId="gene" className="gg-align-center mb-3">
+                            <Col xs={12} lg={9} style={{ marginBottom: "40px"}}>
+                                <FormLabel label="Add Tag"/>
+                                <Tag validate={validate} setValidate={setValidate}
+                                    setTag={setTag}
+                                    setAlertDialogInput={setAlertDialogInput}
+                                    gettagws="api/data/getalltags"
+                                />
+                            </Col>
+                        </Form.Group>
+                        }
                     </Form>
-                    
+
                     <Loading show={showLoading}></Loading>
                     </div>
                     <div className="text-center mb-2">

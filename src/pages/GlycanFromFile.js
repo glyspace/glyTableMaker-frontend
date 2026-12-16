@@ -146,7 +146,7 @@ const GlycanFromFile = props => {
                   <>
                   <ExcelParameters setParameters={setExcelParameters} type={type}/>
                   </>}
-                  {(type === "excel-comp") && 
+                  {(type === "excel-comp" || type === "glycogeniusdb" || type === "glycogeniusresult") && 
                   <Col xs={12} lg={9}>
                     <CompositionFormatPicker
                       formatId={compositionFormatId}
@@ -154,6 +154,7 @@ const GlycanFromFile = props => {
                       compositionType={compositionType}
                       setCompositionType={setCompositionType}
                       setAlertDialogInput={setAlertDialogInput}
+                      typeOnly={type !== "excel-comp"}
                     />
                   </Col>}
                   <Col xs={12} lg={9}>

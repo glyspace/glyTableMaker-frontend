@@ -510,6 +510,7 @@ const Collection = (props) => {
                 authCheckAgent={props.authCheckAgent}
                 ws="api/data/getglycans"
                 columns={columns}
+                showFilters={true}
                 columnFilters={[{"id":"glytoucanID","value":"G"}]}
                 enableRowActions={false}
                 setAlertDialogInput={setAlertDialogInput}

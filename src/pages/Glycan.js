@@ -39,13 +39,11 @@ const BUILT_IN_ENCODINGS = [
         value: "composition-pp",
         name: "ProteinProspector Encoding",
         description: "Composition notation used by ProteinProspector",
-        compositionType: "PROTEINPROSPECTOR",
     },
     {
         value: "composition-gg",
         name: "GlycoGenius Encoding",
         description: "Composition notation used by GlycoGenius",
-        compositionType: "GLYCOGENIUS",
     },
 ];
 
@@ -193,7 +191,7 @@ const Glycan = (props) => {
                 setTextAlertInput ({"show": true, "message": "Please select a composition format"});
                 return;
             }
-            t = selectedFormat.builtIn ? selectedFormat.compositionType : null;
+            t = selectedFormat.compositionType;
             if (userSelection.compositionString === "" || userSelection.compositionString.trim().length < 1) {
               setValidate(true);
               setError(true);
@@ -208,10 +206,8 @@ const Glycan = (props) => {
             composition: userSelection.composition && userSelection.composition.length > 0 ? userSelection.composition : 
                   userSelection.compositionString && userSelection.compositionString.trim().length > 0 ? toLines(userSelection.compositionString) : null,
             format: userSelection.sequenceType,
-            compositionFormat: type === "composition-string" && selectedFormat && !selectedFormat.builtIn
-                  ? { id: selectedFormat.id, name: selectedFormat.name } : null,
-            compositionKind: type === "composition-string" && selectedFormat && !selectedFormat.builtIn
-                 ? compositionKind : null}
+            compositionFormat: type === "composition-string" && selectedFormat &&  { id: selectedFormat.id, name: selectedFormat.name },
+            compositionKind: type === "composition-string" && selectedFormat && compositionKind }
         
         addGlycan(glycan, t);
         
@@ -595,7 +591,7 @@ const Glycan = (props) => {
                       </Col>
                     </Row>
                     </Col>
-                    {selectedFormat && !selectedFormat.builtIn && (
+                    {selectedFormat && selectedFormat.name !== "ProteinProspector Encoding" && (
                     <Col xs={12} lg={9}>
                     <div style={{ marginTop: "30px", marginBottom: "30px" }}>
                       <FormLabel label="Composition Type"/>
